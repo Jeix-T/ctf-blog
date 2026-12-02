@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head">
+    <p class="crumb"><a href="{{ '/' | relative_url }}">~/writeups</a>/<span>{{ page.machine | default: page.title | downcase }}</span></p>
+    <h1 class="glitch" data-text="{{ page.machine | default: page.title }}">{{ page.machine | default: page.title }}</h1>
+
+    <dl class="specs">
+      <div><dt>platform</dt><dd>{{ page.platform | default: 'CTF' }}</dd></div>
+      <div><dt>os</dt><dd>{{ page.os | default: 'n/a' }}</dd></div>
+      <div><dt>difficulty</dt><dd class="diff diff--{{ page.difficulty | downcase }}">{{ page.difficulty | default: 'n/a' }}</dd></div>
+      <div><dt>date</dt><dd>{{ page.date | date: '%Y-%m-%d' }}</dd></div>
+      <div><dt>vector</dt><dd>{{ page.vector | default: 'n/a' }}</dd></div>
+    </dl>
+
+    <div class="tags">{% for t in page.tags %}<span>#{{ t }}</span>{% endfor %}</div>
+  </header>
+
+  <div class="post-body">
+    {{ content }}
+  </div>
+
+  <nav class="post-nav">
+    {% if page.previous.url %}<a class="btn" href="{{ page.previous.url | relative_url }}">← {{ page.previous.machine | default: page.previous.title }}</a>{% endif %}
+    {% if page.next.url %}<a class="btn" href="{{ page.next.url | relative_url }}">{{ page.next.machine | default: page.next.title }} →</a>{% endif %}
+  </nav>
+</article>

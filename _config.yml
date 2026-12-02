@@ -1,0 +1,34 @@
+title: "0xR00TED"
+tagline: "// ctf writeups & red team notes"
+description: "Writeups de máquinas CTF, HackMyVM, Vulnyx, DocekrLabs e Investigación"
+author: "Jeix T"
+url: "https://jeix-t.github.io"
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+excerpt_separator: <!--more-->
+
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+permalink: /writeups/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md

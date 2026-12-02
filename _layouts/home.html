@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<section class="terminal">
+  <div class="term-bar">
+    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+    <span class="term-title">{{ site.author }}@neon: ~/writeups</span>
+  </div>
+  <pre class="term-body"><span class="prompt">$</span> ./enum.sh --targets all
+<span class="ok">[+]</span> {{ site.posts | size }} máquinas pwned
+<span class="ok">[+]</span> plataformas: THM · VULNYX · VULNHUB · DOCKERLABS · CTF 
+<span class="prompt">$</span> cat writeups/* | grep -i "root"
+<span class="prompt">$</span> <span class="cursor">█</span></pre>
+</section>
+
+{{ content }}
+
+<div class="search-row">
+  <span class="prompt">grep -i</span>
+  <input id="filter" class="filter" type="search" placeholder="máquina, tag, técnica..." autocomplete="off" aria-label="Filtrar writeups">
+  <span id="count" class="dim"></span>
+</div>
+
+<ul class="cards" id="cards">
+{% for post in site.posts %}
+  <li class="card" data-search="{{ post.title | downcase }} {{ post.machine | downcase }} {{ post.platform | downcase }} {{ post.os | downcase }} {{ post.tags | join: ' ' | downcase }}">
+    <a href="{{ post.url | relative_url }}">
+      <div class="card-top">
+        <span class="badge">{{ post.platform | default: 'CTF' }}</span>
+        <span class="diff diff--{{ post.difficulty | downcase | default: 'unknown' }}">{{ post.difficulty | default: '?' }}</span>
+      </div>
+      <h2 class="card-title">{{ post.machine | default: post.title }}</h2>
+      <p class="meta">{{ post.os | default: 'Linux' }} · {{ post.date | date: "%Y-%m-%d" }}</p>
+      <p class="excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 130 }}</p>
+      <div class="tags">{% for t in post.tags limit: 4 %}<span>#{{ t }}</span>{% endfor %}</div>
+      <span class="card-cta">cat writeup →</span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+<p id="empty" class="dim" hidden>[!] 0 resultados. Intenta otro patrón.</p>
