@@ -3,7 +3,7 @@ tagline: "// ctf writeups & red team notes"
 description: "Writeups de máquinas CTF, HackMyVM, Vulnyx, DocekrLabs e Investigación"
 author: "Jeix T"
 url: "https://jeix-t.github.io"
-baseurl: "/ctf-blog"
+baseurl: ""
 
 markdown: kramdown
 highlighter: rouge
