@@ -76,7 +76,7 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 Como podemos ver, `nmap` ha encontrado que se puede acceder a la carpeta `./.git`. Vamos a comprobar en el navegador qué se encuentra en el puerto `80`.
 
-![enum](/assets/img/knife/01-whatweb.png')
+![enum]({{'/assets/img/knife/01-whatweb.png'|relative_url}})
 
 En el navegador encontramos el panel de monitoreo. Sin embargo, si vamos a la URL encontrada por `nmap`: `http://10.20.2.14:80/.git/`, vemos que marca un error `404`.
 
