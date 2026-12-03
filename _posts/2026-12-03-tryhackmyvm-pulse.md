@@ -76,11 +76,11 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 
 Como podemos ver, `nmap` ha encontrado que se puede acceder a la carpeta `./.git`. Vamos a comprobar en el navegador qué se encuentra en el puerto `80`.
 
-![enum](/ctf-blog/assets/img/pulse/01-navegador.png)
+![enum](/assets/img/pulse/01-navegador.png)
 
 En el navegador encontramos el panel de monitoreo. Sin embargo, si vamos a la URL encontrada por `nmap`: `http://10.20.2.14:80/.git/`, vemos que marca un error `404`.
 
-![enum](/ctf-blog/assets/img/pulse/02-navegador.png)
+![enum](/assets/img/pulse/02-navegador.png)
 
 Ejecutamos `dirsearch` para ver si encontramos rutas o archivos de acceso.
 
@@ -99,7 +99,7 @@ Target: http://10.20.2.14/
 
 Encontramos que tenemos acceso a la ruta `/dev/` y al archivo `robots.txt`, revisemos lo que se encuentra en ambos recursos. En la ruta `http://10.20.2.14/dev/`.
 
-![enum](/ctf-blog/assets/img/pulse/03-navegador.png)
+![enum](/assets/img/pulse/03-navegador.png)
 
 De este mensaje obtenemos información importante:
 - EL monitoreo real se movió al subdominio: <mark>http://monitor.pulse.hmv</mark>
@@ -127,7 +127,7 @@ echo "10.20.2.14 monitor.pulse.hmv" | tee -a /etc/hosts > /dev/null
 
 Accedamos ahora a `http://monitor.pulse.hmv`.
 
-![enum](/ctf-blog/assets/img/pulse/04-navegador.png)
+![enum](/assets/img/pulse/04-navegador.png)
 
 Al tener acceso a este subdominio podemos realizar una enumeración de archivos y directorios con `dirsearch` utilizando la opción `-x 404` para evitar todos los mensajes de "pagina no encontrada".
 
@@ -200,7 +200,7 @@ Como vemos de aquí obtenemos:
 
 Si recordamos en el aviso que encontramos previamente indica que `/diagnostics` requiere de un TOKEN de autorización, veamos si este token encontrado nos  es de utilidad. accedemos a `http://monitor.pulse.hmv/diagnostics`.
 
-![enum](/ctf-blog/assets/img/pulse/05-navegador.png)
+![enum](/assets/img/pulse/05-navegador.png)
 
 Efectivamente vemos que el formulario solicita un token, pero también vemos que permite el envío de variables `jinja`, lo que nos permite ver si podemos ejecutar código y tratar de obtener una shell inversa para conectarnos a la maquina victima, realizamos una prueba enviando: 
 
@@ -208,7 +208,7 @@ Efectivamente vemos que el formulario solicita un token, pero también vemos que
 {% raw %} {{6*3}} {% endraw %}
 ```
 
-![enum](/ctf-blog/assets/img/pulse/06-navegador.png)
+![enum](/assets/img/pulse/06-navegador.png)
 
 Vemos que se ejecuta el código de forma satisfactoria, tratamos de ver si devuelve el id del usuario que utiliza el sitio web.
 
@@ -216,7 +216,7 @@ Vemos que se ejecuta el código de forma satisfactoria, tratamos de ver si devue
 {% raw %} {{os.popen("id").read()}} {% endraw %}
 ```
 
-![enum](/ctf-blog/assets/img/pulse/07-navegador.png)
+![enum](/assets/img/pulse/07-navegador.png)
 
 Como vemos da un error, seguramente el sistema esta configurado para detectar este tipo de intrusiones, de echo en el archivo `app.py` podemos ver el siguiente fragmento que confirma una lista negra definida para un `Filter`, que evalúa lo que se envía por el formulario.
 
@@ -239,7 +239,7 @@ Para saltarnos este filtro podemos utilizar las técnicas de <mark>Ofuscación d
 {% raw %} {{ cycler.__init__.__globals__['o'~'s']['p'~'open']('id')['re'+'ad']() }} {% raw %}
 ```
 
-![enum](/ctf-blog/assets/img/pulse/07-navegador.png)
+![enum](/assets/img/pulse/07-navegador.png)
 
 ## 3.Acceso
 
