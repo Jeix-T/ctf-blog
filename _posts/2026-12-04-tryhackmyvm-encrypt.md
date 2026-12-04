@@ -183,7 +183,7 @@ para obtener el código de la `shell inversa`.
 
 Y en la sección de `shell` en la pestaña de `capabilities` tenemos
 
-![gtfobins]({{'assets/media/20260923105031.png'|relative_url}})
+![gtfobins]({{'/assets/img/encrypt/01-gtfobins.png'|relative_url}})
 
 Ejecutamos
 
