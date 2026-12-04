@@ -20,7 +20,7 @@ arp-scan -I eth0 --localnet
 ```
 {: .terminal-cmd}
 
-```
+```text
 Interface: eth0, type: EN10MB, MAC: 08:00:27:5a:87:bc, IPv4: 10.20.2.10
 Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
 10.20.2.1       52:54:00:12:35:00       QEMU
