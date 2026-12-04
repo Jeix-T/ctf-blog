@@ -18,6 +18,7 @@ Comenzamos con la identificación de la máquina víctima en la red local:
 ```bash
 arp-scan -I eth0 --localnet
 ```
+{: .terminal-cmd}
 
 ```
 Interface: eth0, type: EN10MB, MAC: 08:00:27:5a:87:bc, IPv4: 10.20.2.10
@@ -27,6 +28,7 @@ Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
 10.20.2.3       08:00:27:60:52:d0       PCS Systemtechnik GmbH
 10.20.2.12      08:00:27:ff:83:19       PCS Systemtechnik GmbH
 ```
+{: .terminal-out}
 
 Realizamos un ping a la IP `10.20.2.12` para tratar de determinar el sistema Operativo
 
