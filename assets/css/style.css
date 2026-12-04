@@ -161,22 +161,97 @@ body{
 /* código inline */
 .post-body code:not(pre code){background:rgba(255,77,109,.14); color:#ff8a9d; padding:.1rem .35rem; border:1px solid rgba(255,77,109,.25); font-size:.9em}
 
-/* bloques de código */
-div.highlighter-rouge{position:relative; margin:1.3rem 0}
-pre.highlight, .post-body pre{
-  background:#0a0d08; border:1px solid var(--line); border-left:3px solid var(--lime);
-  padding:1rem; overflow-x:auto; margin:0; font-size:.88rem; line-height:1.6;
-  box-shadow:inset 0 0 40px rgba(0,0,0,.7);
-}
-pre code{color:#d6e6f2; font-family:var(--mono)}
-.copy-btn{
-  position:absolute; top:.4rem; right:.4rem; background:#1a1f12; color:var(--dim);
-  border:1px solid var(--line); font-family:var(--mono); font-size:.72rem;
-  padding:.15rem .5rem; cursor:pointer; transition:.15s;
-}
-.copy-btn:hover{color:var(--lime); border-color:var(--lime)}
+/* ============ TERMINAL WINDOWS & SYNTAX ============ */
 
-/* Rouge syntax biohacker */
+/* Base para todos los bloques de código */
+div.highlighter-rouge, .post-body pre {
+  position: relative;
+  margin: 1.5rem 0;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* Barra superior falsa (Header) */
+div.highlighter-rouge::before, .post-body pre::before {
+  content: "root@kali: ~/writeups";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.2rem;
+  background: #1a1f12;
+  color: var(--lime);
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--line);
+  z-index: 2;
+}
+
+/* Ajuste de padding para que el código no quede tapado por el header */
+pre.highlight, .post-body pre {
+  padding-top: 3.2rem !important;
+  padding-bottom: 1rem !important;
+  margin: 0 !important;
+  background: #050705 !important;
+  border: 1px solid var(--line) !important;
+}
+pre code { color: #d6e6f2; font-family: var(--mono); }
+
+/* --- Variantes: Comandos vs Salidas --- */
+
+/* 1. Bloque de COMANDO (Usuario) */
+div.terminal-cmd::before {
+  content: "adminp@blog: ~/recon";
+  color: var(--mint);
+  background: #0a1a0a;
+}
+div.terminal-cmd pre.highlight, div.terminal-cmd pre {
+  background: #020402 !important;
+}
+div.terminal-cmd code {
+  color: var(--mint) !important;
+  font-weight: 500;
+}
+/* Añade el prompt "$ " automáticamente */
+div.terminal-cmd code::before {
+  content: "$ ";
+  color: var(--lime);
+  font-weight: bold;
+  user-select: none;
+}
+
+/* 2. Bloque de SALIDA (Output) */
+div.terminal-out::before {
+  content: "output";
+  color: var(--dim);
+  background: #11150d;
+}
+div.terminal-out code {
+  color: #a0b0c0 !important;
+}
+
+/* Botón de copiar (ajustado para el nuevo header) */
+.copy-btn {
+  position: absolute;
+  top: 0.3rem !important;
+  right: 0.5rem !important;
+  z-index: 3;
+  background: #0e1725;
+  color: var(--dim);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.copy-btn:hover { color: var(--lime); border-color: var(--lime); }
+
+/* ============ ROUGE SYNTAX BIOHACKER ============ */
+/* (Esto mantiene los colores bonitos en el código) */
 .highlight .c,.highlight .c1,.highlight .cm,.highlight .cs,.highlight .cd{color:#4d6438; font-style:italic}
 .highlight .k,.highlight .kc,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr,.highlight .ow{color:var(--pink)}
 .highlight .kt,.highlight .nc,.highlight .nn{color:var(--lime)}
