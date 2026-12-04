@@ -18,7 +18,7 @@ Comenzamos con la identificación de la máquina víctima en la red local:
 ```bash
 arp-scan -I eth0 --localnet
 ```
-{: .terminal-cmd}
+
 
 ```text
 Interface: eth0, type: EN10MB, MAC: 08:00:27:5a:87:bc, IPv4: 10.20.2.10
@@ -28,7 +28,7 @@ Starting arp-scan 1.10.0 with 256 hosts (https://github.com/royhills/arp-scan)
 10.20.2.3       08:00:27:60:52:d0       PCS Systemtechnik GmbH
 10.20.2.12      08:00:27:ff:83:19       PCS Systemtechnik GmbH
 ```
-{: .terminal-out}
+
 
 Realizamos un ping a la IP `10.20.2.12` para tratar de determinar el sistema Operativo
 
@@ -36,7 +36,7 @@ Realizamos un ping a la IP `10.20.2.12` para tratar de determinar el sistema Ope
 ping -c 1 10.20.2.12
 ```
 
-```
+```text
 PING 10.20.2.12 (10.20.2.12) 56(84) bytes of data.
 64 bytes from 10.20.2.12: icmp_seq=1 ttl=64 time=0.826 ms
 
@@ -53,7 +53,7 @@ Tenemos un TTL de 64 lo cual nos indica que puede ser un sistema operativo tipo 
 nmap -p- --open -sS --min-rate 5000 -vvv -n -Pn 10.20.2.12 -oG allPorts
 ```
 
-```
+```text
 PORT    STATE SERVICE REASON
 22/tcp  open  ssh     syn-ack ttl 64
 443/tcp open  https   syn-ack ttl 64
@@ -66,7 +66,7 @@ Se puede observar que la maquina tiene abiertos dos puertos: `22,443`, con los s
 nmap -sCV -p 22,443 10.20.2.12 -oN target.txt
 ```
 
-```
+```text
 PORT    STATE SERVICE  VERSION
 22/tcp  open  ssh      OpenSSH 10.0p2 Debian 7+deb13u2 (protocol 2.0)
 443/tcp open  ssl/http Apache httpd 2.4.67 ((Debian))
@@ -90,7 +90,7 @@ De esta salida podemos puntualizar algo importante, en la información del certi
 ssh iot@10.20.2.12
 ```
 
-```
+```text
 iot@10.20.2.12's password: 
 Linux encrypt 6.12.74+deb13+1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.74-2 (2026-03-08) x86_64
 
@@ -116,7 +116,7 @@ iot@encrypt:~$ id
 uid=1000(iot) gid=1000(iot) groupes=1000(iot),100(users)
 ```
 
-```
+```text
 iot@encrypt:~$ ls -la
 total 32
 drwx------ 3 iot  iot  4096 28 mai   15:08 .
@@ -139,7 +139,7 @@ Para escalar privilegios podemos iniciar por buscar binarios con SUID activado.
 find / -perm -4000 -type f 2>/dev/null
 ```
 
-```
+```text
 /usr/lib/openssh/ssh-keysign
 /usr/lib/polkit-1/polkit-agent-helper-1
 /usr/lib/dbus-1.0/dbus-daemon-launch-helper
@@ -175,7 +175,7 @@ Ejecutamos
 /sbin/getcap -r / 2>/dev/null
 ```
 
-```
+```text
 /usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-ptp-helper cap_net_bind_service,cap_net_admin,cap_sys_nice=ep
 /usr/bin/ruby3.3 cap_setuid=ep
 ```
