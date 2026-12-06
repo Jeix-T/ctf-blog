@@ -309,3 +309,212 @@ details.spoiler summary{cursor:pointer; color:var(--lime)}
   *{animation:none !important; transition:none !important}
   .glitch::before,.glitch::after{display:none}
 }
+
+/* ============ TERMINAL BLOCKS - LENGUAJES COMUNES CTF ============ */
+
+/* Python */
+div.language-python::before,
+div.language-py::before {
+  content: "python3 script";
+  color: #7fd6ff;
+  background: #0a1520;
+}
+div.language-python code,
+div.language-py code {
+  color: #d6e6f2 !important;
+}
+
+/* Ruby */
+div.language-ruby::before,
+div.language-rb::before {
+  content: "ruby exploit";
+  color: var(--pink);
+  background: #1a0a15;
+}
+div.language-ruby code,
+div.language-rb code {
+  color: #d6e6f2 !important;
+}
+
+/* JSON */
+div.language-json::before {
+  content: "config.json";
+  color: var(--lime);
+  background: #0a1a0a;
+}
+div.language-json code {
+  color: #d6e6f2 !important;
+}
+
+/* JavaScript */
+div.language-javascript::before,
+div.language-js::before {
+  content: "script.js";
+  color: #ff9d5c;
+  background: #1a120a;
+}
+div.language-javascript code,
+div.language-js code {
+  color: #d6e6f2 !important;
+}
+
+/* HTML */
+div.language-html::before {
+  content: "index.html";
+  color: var(--pink);
+  background: #1a0a10;
+}
+div.language-html code {
+  color: #d6e6f2 !important;
+}
+
+/* CSS */
+div.language-css::before {
+  content: "style.css";
+  color: #7fd6ff;
+  background: #0a1520;
+}
+div.language-css code {
+  color: #d6e6f2 !important;
+}
+
+/* SQL */
+div.language-sql::before {
+  content: "database.sql";
+  color: var(--mint);
+  background: #0a1a15;
+}
+div.language-sql code {
+  color: #d6e6f2 !important;
+}
+
+/* PHP */
+div.language-php::before {
+  content: "shell.php";
+  color: #7fd6ff;
+  background: #0a1520;
+}
+div.language-php code {
+  color: #d6e6f2 !important;
+}
+
+/* C / C++ */
+div.language-c::before,
+div.language-cpp::before,
+div.language-c\+\+::before {
+  content: "exploit.c";
+  color: var(--lime);
+  background: #0a1a0a;
+}
+div.language-c code,
+div.language-cpp code {
+  color: #d6e6f2 !important;
+}
+
+/* PowerShell */
+div.language-powershell::before,
+div.language-ps1::before {
+  content: "powershell";
+  color: #7fd6ff;
+  background: #0a1520;
+}
+div.language-powershell code,
+div.language-ps1 code {
+  color: #d6e6f2 !important;
+}
+
+/* YAML */
+div.language-yaml::before,
+div.language-yml::before {
+  content: "config.yaml";
+  color: var(--mint);
+  background: #0a1a15;
+}
+div.language-yaml code,
+div.language-yml code {
+  color: #d6e6f2 !important;
+}
+
+/* XML */
+div.language-xml::before {
+  content: "config.xml";
+  color: var(--pink);
+  background: #1a0a15;
+}
+div.language-xml code {
+  color: #d6e6f2 !important;
+}
+
+/* Jinja2 (tratado como genérico si Kramdown no lo reconoce) */
+div.language-jinja2::before,
+div.language-jinja::before {
+  content: "template.j2";
+  color: var(--mint);
+  background: #0a1a15;
+}
+div.language-jinja2 code,
+div.language-jinja code {
+  color: #d6e6f2 !important;
+}
+
+/* HTTP */
+div.language-http::before {
+  content: "http request";
+  color: var(--lime);
+  background: #0a1a0a;
+}
+div.language-http code {
+  color: #d6e6f2 !important;
+}
+
+/* Diff (para parches y diferencias) */
+div.language-diff::before {
+  content: "patch.diff";
+  color: #ff9d5c;
+  background: #1a120a;
+}
+div.language-diff code {
+  color: #d6e6f2 !important;
+}
+
+/* Markdown */
+div.language-markdown::before,
+div.language-md::before {
+  content: "README.md";
+  color: var(--dim);
+  background: #11150d;
+}
+div.language-markdown code,
+div.language-md code {
+  color: #d6e6f2 !important;
+}
+
+/* Perl */
+div.language-perl::before,
+div.language-pl::before {
+  content: "script.pl";
+  color: #7fd6ff;
+  background: #0a1520;
+}
+div.language-perl code,
+div.language-pl code {
+  color: #d6e6f2 !important;
+}
+
+/* Shell genérico (sh) */
+div.language-sh::before {
+  content: "script.sh";
+  color: var(--mint);
+  background: #0a1a0a;
+}
+div.language-sh code {
+  color: var(--mint) !important;
+  font-weight: 500;
+}
+div.language-sh code::before {
+  content: "$ ";
+  color: var(--lime);
+  font-weight: bold;
+  user-select: none;
+  margin-right: 0.5rem;
+}
