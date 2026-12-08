@@ -411,30 +411,48 @@ Probablemente el archivo `root.txt`, contenga lo que estamos buscando...
 
 ## 5. Lecciones Aprendidas
 
-- **OS Command Injection y Filtros Débiles:** Los filtros de seguridad basados en listas negras (como bloquear `;` y `` ` ``) son inútiles si se olvidan otros separadores de comandos como la pipe (`|`). Para ejecutar comandos del sistema desde una web, siempre se deben usar listas blancas (allowlists) o APIs seguras, nunca concatenar inputs directamente en `shell_exec()`.
+- **OS Command Injection y Filtros Débiles:** Los filtros de seguridad basados en listas negras (como bloquear `;` y " ' ") son inútiles si se olvidan otros separadores de comandos como la pipe (`|`). Para ejecutar comandos del sistema desde una web, siempre se deben usar listas blancas (allowlists) o APIs seguras, nunca concatenar inputs directamente en `shell_exec()`.
 - **Credenciales Hardcodeadas:** Almacenar contraseñas en texto plano en archivos de configuración accesibles por el servidor web (como `config.php`) es un error crítico. Un simple `cat` a través de una inyección de comandos expone todo el sistema.
 - **Python Module Hijacking (Secuestro de Módulos):** El script `echo-report` importaba un módulo desde una ruta con permisos de escritura para el grupo (`/opt/echo`). Al tener permisos `sudo` sobre el script principal, sobrescribir el módulo importado (`reporter.py`) permitió inyectar código y escalar a `root`. 
 - **Sudo y Permisos de Directorios:** Ejecutar scripts de Python con privilegios de `root` sin aislar el entorno es peligroso. Siempre validar los permisos de los directorios de los módulos importados, usar rutas absolutas y evitar que usuarios no privilegiados puedan escribir en las rutas de `sys.path`.
 
 ## 🎯 Attack Path
 
-<div class="attack-path">
-  <div class="attack-path-title">Ruta de Explotación</div>
-  <ul class="attack-path-steps">
-    <li class="attack-path-step" data-step="1">
-      <span class="technique">OS Command Injection</span> vía formulario de ping (<code>|</code> bypass)
-    </li>
-    <li class="attack-path-step" data-step="2">
-      <span class="target">config.php</span> creds leak → <code>clara:EchoSummer2026!</code>
-    </li>
-    <li class="attack-path-step" data-step="3">
-      Acceso <span class="technique">SSH</span> como usuario <span class="target">clara</span>
-    </li>
-    <li class="attack-path-step" data-step="4">
-      <span class="technique">Python module hijacking</span> en <code>/opt/echo/reporter.py</code> via <code>sudo</code>
-    </li>
-    <li class="attack-path-step final" data-step="5">
-      ROOT ACCESS (SUID bash)
-    </li>
-  </ul>
+<div class="attack-path-graph">
+  <div class="ap-node">
+    <div class="ap-icon">1</div>
+    <div class="ap-label">
+      <span class="technique">OS Command<br>Injection</span>
+      <span class="target">ping form</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">2</div>
+    <div class="ap-label">
+      <span class="technique">Creds Leak</span>
+      <span class="target">config.php</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">3</div>
+    <div class="ap-label">
+      <span class="technique">SSH Access</span>
+      <span class="target">clara</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">4</div>
+    <div class="ap-label">
+      <span class="technique">Module<br>Hijacking</span>
+      <span class="target">sudo echo-report</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node ap-root">
+    <div class="ap-icon">👑</div>
+    <div class="ap-label">ROOT</div>
+  </div>
 </div>

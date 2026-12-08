@@ -518,3 +518,133 @@ div.language-sh code::before {
   user-select: none;
   margin-right: 0.5rem;
 }
+
+/* ============ VECTOR HORIZONTAL ============ */
+/* Hace que el vector ocupe todo el ancho en una sola fila */
+.specs div:last-child {
+  grid-column: 1 / -1;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.8rem;
+  margin-top: 0.5rem;
+}
+.specs div:last-child dt {
+  color: var(--lime);
+  margin-bottom: 0.3rem;
+}
+.specs div:last-child dd {
+  color: var(--mint);
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+  text-shadow: 0 0 8px rgba(0,255,135,0.3);
+}
+/* Resalta las flechas del vector */
+.specs div:last-child dd::before {
+  content: "⚡ ";
+  color: var(--pink);
+}
+
+/* ============ ATTACK PATH GRÁFICO (PIPELINE) ============ */
+.attack-path-graph {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 2.5rem 0;
+  padding: 2rem 1rem;
+  background: linear-gradient(180deg, #0a0d08, #050705);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(183,255,0,0.05);
+}
+
+/* Cada caja del pipeline */
+.ap-node {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  text-align: center;
+  min-width: 120px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.ap-node:hover {
+  transform: translateY(-4px);
+  border-color: var(--mint);
+  box-shadow: 0 0 20px rgba(0,255,135,0.2);
+}
+
+/* Número o icono del paso */
+.ap-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+  color: var(--lime);
+  text-shadow: 0 0 10px rgba(183,255,0,0.5);
+}
+
+/* Texto de la caja */
+.ap-label {
+  font-size: 0.85rem;
+  color: var(--txt);
+  line-height: 1.3;
+  font-family: var(--mono);
+}
+.ap-label .technique {
+  color: var(--mint);
+  font-weight: bold;
+  display: block;
+}
+.ap-label .target {
+  color: var(--pink);
+  display: block;
+  font-size: 0.8rem;
+}
+
+/* Flechas entre cajas */
+.ap-arrow {
+  color: var(--dim);
+  font-size: 1.8rem;
+  font-weight: bold;
+  animation: pulse-arrow 2s infinite;
+  user-select: none;
+}
+@keyframes pulse-arrow {
+  0%, 100% { opacity: 0.4; color: var(--dim); }
+  50% { opacity: 1; color: var(--lime); text-shadow: 0 0 10px var(--lime); }
+}
+
+/* Caja final (ROOT) */
+.ap-node.ap-root {
+  border-color: var(--lime);
+  background: rgba(183,255,0,0.08);
+  box-shadow: 0 0 25px rgba(183,255,0,0.2);
+}
+.ap-node.ap-root .ap-icon {
+  color: var(--lime);
+  font-size: 2rem;
+}
+.ap-node.ap-root .ap-label {
+  color: var(--lime);
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(183,255,0,0.6);
+}
+
+/* Responsive: en móvil se apila verticalmente */
+@media (max-width: 768px) {
+  .attack-path-graph {
+    flex-direction: column;
+  }
+  .ap-arrow {
+    transform: rotate(90deg);
+    margin: -0.3rem 0;
+  }
+  .ap-node {
+    width: 100%;
+    max-width: 300px;
+  }
+}
