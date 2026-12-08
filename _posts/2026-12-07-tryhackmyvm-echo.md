@@ -415,3 +415,26 @@ Probablemente el archivo `root.txt`, contenga lo que estamos buscando...
 - **Credenciales Hardcodeadas:** Almacenar contraseñas en texto plano en archivos de configuración accesibles por el servidor web (como `config.php`) es un error crítico. Un simple `cat` a través de una inyección de comandos expone todo el sistema.
 - **Python Module Hijacking (Secuestro de Módulos):** El script `echo-report` importaba un módulo desde una ruta con permisos de escritura para el grupo (`/opt/echo`). Al tener permisos `sudo` sobre el script principal, sobrescribir el módulo importado (`reporter.py`) permitió inyectar código y escalar a `root`. 
 - **Sudo y Permisos de Directorios:** Ejecutar scripts de Python con privilegios de `root` sin aislar el entorno es peligroso. Siempre validar los permisos de los directorios de los módulos importados, usar rutas absolutas y evitar que usuarios no privilegiados puedan escribir en las rutas de `sys.path`.
+
+## 🎯 Attack Path
+
+<div class="attack-path">
+  <div class="attack-path-title">Ruta de Explotación</div>
+  <ul class="attack-path-steps">
+    <li class="attack-path-step" data-step="1">
+      <span class="technique">OS Command Injection</span> vía formulario de ping (<code>|</code> bypass)
+    </li>
+    <li class="attack-path-step" data-step="2">
+      <span class="target">config.php</span> creds leak → <code>clara:EchoSummer2026!</code>
+    </li>
+    <li class="attack-path-step" data-step="3">
+      Acceso <span class="technique">SSH</span> como usuario <span class="target">clara</span>
+    </li>
+    <li class="attack-path-step" data-step="4">
+      <span class="technique">Python module hijacking</span> en <code>/opt/echo/reporter.py</code> via <code>sudo</code>
+    </li>
+    <li class="attack-path-step final" data-step="5">
+      ROOT ACCESS (SUID bash)
+    </li>
+  </ul>
+</div>
