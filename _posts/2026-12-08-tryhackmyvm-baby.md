@@ -91,4 +91,6 @@ Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
 En esta salida de `nmap`, podemos observar que no hay en los servicios que se ejecutan vulnerabilidades reconosibles por el NSE de `nmap`, sin embargo podemos revisar en el navegador
 para ver que se esta ejecutando en el servidor apache.
 
+![web]({{'/assets/img/baby/01-web.png'|relative_url}})
+
 
