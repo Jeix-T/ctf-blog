@@ -1,7 +1,7 @@
 ---
-title: "Echo — TryHackMyVM"
+title: "Echo — HackMyVM"
 machine: Echo
-platform: TryHackMyVM
+platform: HackMyVM
 os: Linux
 difficulty: Easy
 vector: "OS Command Injection (ping form) → config.php creds leak → SSH → Python module hijacking via sudo"

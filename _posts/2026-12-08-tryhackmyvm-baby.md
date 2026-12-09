@@ -1,5 +1,11 @@
 ___
-title: baby
+title: "Baby - HackMyVM"
+machine: Baby
+platform: HackMyVM
+os: Linux
+difficulty: Easy
+vector:
+tags:
 ___
 
 ## 1. RECONICIMIENTO
