@@ -1,12 +1,15 @@
 ---
-title: "Baby - HackMyVM"
+title: "Baby — HackMyVM"
 machine: Baby
 platform: HackMyVM
 os: Linux
 difficulty: Easy
-vector:
-tags:
+vector: "Unrestricted file upload (SMF) → PHP webshell → GECOS hint in /etc/passwd → SSH brute-force (aaa:root) → sudo wc --files0-from"
+tags: [file-upload, rce, php-webshell, gecos, hydra, ssh, sudo-wc, gtfobins]
 ---
+
+Máquina de HackMyVM que combina un gestor de archivos web sin validación de extensiones, una pista oculta en el campo GECOS de `/etc/passwd` y abuso del binario `wc` con permisos `sudo` para leer archivos arbitrarios.
+<!--more-->
 
 ## 1. RECONICIMIENTO
 
@@ -286,3 +289,55 @@ sudo /usr/bin/wc --files0-from=/root/root.txt
 ```
 
 En estos archivos se encontrara la informacion que tanto se busca...
+
+## 5. Lecciones Aprendidas
+
+- **File Upload sin validación:** Los gestores de archivos web "simples" (como Simple File Manager) que no validan extensiones son una puerta abierta a RCE. Subir un `shell.php` con `system($_REQUEST['cmd'])` es suficiente para tomar control del servidor web. Siempre validar extensiones, contenido (magic bytes) y renombrar archivos en el servidor.
+- **Pistas en el campo GECOS de `/etc/passwd`:** El quinto campo de `/etc/passwd` (GECOS) suele usarse para comentarios o información del usuario. En CTFs (y a veces en entornos reales mal configurados) puede contener pistas como contraseñas o notas. Revisar `cat /etc/passwd` es un paso obligatorio tras obtener acceso inicial.
+- **Hydra con listas pequeñas y dirigidas:** Cuando tienes pocos usuarios y pocas contraseñas candidatas, un ataque de fuerza bruta con listas pequeñas (`-L users.txt -P pistas.txt`) es más rápido y silencioso que usar wordlists gigantes como `rockyou.txt`.
+- **Abuso de `wc` con sudo (GTFOBins):** El binario `wc` con el parámetro `--files0-from=` permite leer el contenido de cualquier archivo pasado como argumento. Si está en `sudoers` con `NOPASSWD`, es equivalente a tener lectura root. Siempre consultar [GTFOBins](https://gtfobins.github.io/gtfobins/wc/) antes de descartar un binario "inofensivo".
+- **Privilegios mínimos en sudo:** Conceder `NOPASSWD` a binarios de lectura/escritura genéricos (`wc`, `cat`, `less`, `vim`) es un error crítico. Usar `sudoedit` o reglas específicas que limiten los archivos accesibles.
+
+## 🎯 Attack Path
+
+<div class="attack-path-graph">
+  <div class="ap-node">
+    <div class="ap-icon">1</div>
+    <div class="ap-label">
+      <span class="technique">Unrestricted<br>File Upload</span>
+      <span class="target">SMF → shell.php</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">2</div>
+    <div class="ap-label">
+      <span class="technique">PHP Webshell</span>
+      <span class="target">RCE → www-data</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">3</div>
+    <div class="ap-label">
+      <span class="technique">GECOS Hint<br>+ Hydra</span>
+      <span class="target">aaa:root</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">4</div>
+    <div class="ap-label">
+      <span class="technique">SSH Access</span>
+      <span class="target">usuario aaa</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node ap-root">
+    <div class="ap-icon">👑</div>
+    <div class="ap-label">
+      <span class="technique">sudo wc<br>--files0-from</span>
+      <span class="target">ROOT (flags)</span>
+    </div>
+  </div>
+</div>
