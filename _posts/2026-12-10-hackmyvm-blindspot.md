@@ -102,3 +102,15 @@ curl -s http://10.20.2.19/ -o page.html
 wc -c page.html
 616 page.html
 ```
+
+```bash
+wc -m page.html
+216 page.html
+```
+
+| Métrica | Valor | Comentario |
+|---|---|---|
+| `wc -c` | **616** | bytes reales |
+| `wc -m` | **216** | 16 visibles + 200 invisibles |
+
+
