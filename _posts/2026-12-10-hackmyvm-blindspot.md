@@ -1,12 +1,15 @@
 ---
-title: "BlindSpod - HacMyVM"
-machine: Blindspot
+title: "BlindSpot — HackMyVM"
+machine: BlindSpot
 platform: HackMyVM
 os: Linux
 difficulty: Easy
-vector:
-tags: []
+vector: "Zero-width steganography (ZWSP/ZWJ) → SSH login → SUID binary with space name (ed) → /etc/passwd manipulation"
+tags: [steganography, zero-width, ssh, suid, gtfobins, ed, passwd-manipulation, alpine-linux]
 ---
+
+Máquina de HackMyVM (basada en Alpine Linux) que oculta credenciales en texto invisible mediante caracteres de ancho cero (Zero-Width Steganography) y esconde un binario SUID con un espacio en blanco como nombre para la escalada de privilegios.
+<!--more-->
 
 ## 1. RECONOCIMIENTO
 
@@ -347,3 +350,53 @@ cat /root/root.txt
 
 Obtenemos la segunda parte del botin...
 
+## 5. Lecciones Aprendidas
+
+- **Esteganografía con Caracteres de Ancho Cero (Zero-Width):** Ocultar datos binarios en texto visible usando caracteres Unicode invisibles (como ZWSP `\xe2\x80\x8b` y ZWJ `\xe2\x80\x8d`) es una técnica clásica de CTF. Herramientas como `xxd`, `sed` y `perl` (o scripts dedicados como `zwsp-steg`) son esenciales para decodificar estos mensajes ocultos.
+- **Binarios SUID con Nombres Invisibles:** Los creadores de CTFs (y a veces atacantes reales) pueden usar espacios en blanco o caracteres invisibles para nombrar binarios maliciosos y ocultarlos a la vista. Usar `ls -laQ` (que envuelve los nombres entre comillas) o `find` con formateo específico es obligatorio para detectarlos.
+- **GTFOBins (`ed`):** El editor de líneas `ed`, cuando tiene el bit SUID activado, permite leer y escribir cualquier archivo del sistema, incluyendo `/etc/passwd` o `/etc/shadow`. Siempre consultar [GTFOBins](https://gtfobins.github.io/gtfobins/ed/) ante binarios desconocidos con SUID.
+- **Manipulación Manual de `/etc/passwd`:** Saber generar hashes de contraseñas con `openssl passwd` y construir manualmente una entrada de usuario root (UID 0, GID 0) en `/etc/passwd` es una técnica fundamental y confiable para escalar privilegios cuando se tiene capacidad de escritura sobre el archivo.
+
+## 🎯 Attack Path
+
+<div class="attack-path-graph">
+  <div class="ap-node">
+    <div class="ap-icon">1</div>
+    <div class="ap-label">
+      <span class="technique">Web Enum<br>(Werkzeug)</span>
+      <span class="target">curl + xxd</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">2</div>
+    <div class="ap-label">
+      <span class="technique">Zero-Width<br>Steganography</span>
+      <span class="target">ZWSP/ZWJ decode</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">3</div>
+    <div class="ap-label">
+      <span class="technique">SSH Access</span>
+      <span class="target">1nv151b13</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">4</div>
+    <div class="ap-label">
+      <span class="technique">Hidden SUID<br>Binary (ed)</span>
+      <span class="target">ls -laQ</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node ap-root">
+    <div class="ap-icon">👑</div>
+    <div class="ap-label">
+      <span class="technique">/etc/passwd<br>Manipulation</span>
+      <span class="target">ROOT</span>
+    </div>
+  </div>
+</div>
