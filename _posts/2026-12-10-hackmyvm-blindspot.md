@@ -51,4 +51,54 @@ MAC Address: 08:00:27:D8:4A:28 (Oracle VirtualBox virtual NIC)
 
 ## 2. Enumeración
 
+Veamos ahora los servicios que se ejecutan en estos puertos.
 
+```bash
+nmap -sCV -p 22,80 10.20.2.19 oN target.txt
+```
+
+```text
+...
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.3 (protocol 2.0)
+80/tcp open  http    Werkzeug httpd 3.1.8 (Python 3.14.3)
+|_http-title: Site doesn't have a title (text/html; charset=utf-8).
+|_http-server-header: Werkzeug/3.1.8 Python/3.14.3
+...
+```
+
+De acuerdo a esta salida la version de `ssh` que se esta ejecutando en el puerto `22` no tiene vulnerabilidades conocidas, por otro lado en el puerto `80`
+se esta ejecutando un servidor `werkzeug` en la version `3.1.8`, podemos enumerar el servidor para ver rutas accesibles y comprobar en el navegador si existe
+algún sitio corriendo.
+
+![web]({{'/assets/img/blindspot/01-web.png'|relative_url}})
+
+Aparentemente no hay mucho que ver, ya que solo hay un texto queno dice mucho, herramientas como `dirsearch` o `dirb`, tampoco arrojan rutas accesibles a 
+directorios o archivos. Utilizaremos `curl` para ver la informacion de cabeceras y buscar algo que no sea perceptible a la vista.
+
+```bash
+curl -s -D - -o /dev/null http://10.20.2.19 
+```
+
+- `-D -`: Vuelca las cabeceras a la salida estandar (`-`=stdout )
+- `-o /dev/null`: descarta el cuerpo de la página.
+
+```text
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.8 Python/3.14.3
+Date: Fri, 11 Dec 2026 17:03:03 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 616
+Connection: close
+```
+
+De aquí lo interesante es el parametro `Content-Length` con un valor de 616 bytes, podemos investigar un poco mas para eso descargeramos la pagina completa.
+
+```bash
+curl -s http://10.20.2.19/ -o page.html
+```
+
+```bash
+wc -c page.html
+616 page.html
+```
