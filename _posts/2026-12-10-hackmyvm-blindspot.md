@@ -1,6 +1,6 @@
 ---
 title: "BlindSpod - HacMyVM"
-machne: Blindspot
+machine: Blindspot
 platform: HackMyVM
 os: Linux
 difficulty: Easy
