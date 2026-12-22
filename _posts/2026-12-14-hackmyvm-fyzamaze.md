@@ -1,7 +1,15 @@
 ---
-title: "Hackmyvm - Fyzamaze"
+title: "Fyzamaze — HackMyVM"
 machine: Fyzamaze
+platform: HackMyVM
+os: Linux
+difficulty: Medium
+vector: "HTTP/2 Request Smuggling (H2.CL) → /admin bypass → SSH (peeker) → SSH tunnel to ttyd → www-data → /etc/passwd manipulation → root → rootkit Caraxes (getdents bypass)"
+tags: [http2-smuggling, h2cl, werkzeug, ssh, ttyd, ssh-tunneling, passwd-writable, rootkit, kernel-module, getdents, caraxes, systemd]
 ---
+
+Máquina de HackMyVM basada en Debian con una aplicación Werkzeug que soporta HTTP/2, vulnerable a HTTP/2 Request Smuggling (H2.CL) para bypasear el proxy `/admin`. La escalada combina un túnel SSH hacia `ttyd` (terminal web), escritura en `/etc/passwd` y detección de un rootkit de kernel (Caraxes) que oculta la flag final mediante hook de `getdents64`.
+<!--more-->
 
 
 ## 1. Reconocimiento
@@ -458,3 +466,67 @@ f 0:0      864  /var/opt/caraxes_watchdog.sh
 ```
 
 Ya tenemos la ruta del archivo que nos interesa leer: `/mnt/root_caraxes.txt`
+
+```bash
+cat /mnt/root_caraxes.txt
+```
+
+## 5. Lecciones Aprendidas
+
+- **HTTP/2 Request Smuggling (H2.CL):** Cuando un servidor backend (Werkzeug/Python) soporta HTTP/2 nativo pero el frontend proxy no lo valida correctamente, se pueden enviar requests "smuggleados" que el proxy no interpreta pero el backend sí. El flag `--http2-prior-knowledge` de `curl` es clave para forzar la conexión HTTP/2 directa y bypasear restricciones de rutas como `/admin`.
+- **ttyd + SSH Tunneling:** `ttyd` expone una terminal en el navegador, pero si está bindeada a `127.0.0.1` no es accesible externamente. Un túnel SSH local (`ssh -N -L <puerto_local>:127.0.0.1:<puerto_remoto>`) es la forma estándar de acceder a servicios localhost remotos. Combinado con un usuario que tiene permisos sobre el binario que ejecuta `ttyd`, se convierte en una shell remota encubierta.
+- **/etc/passwd writable:** Si `/etc/passwd` tiene permisos de escritura para el usuario actual (en este caso `www-data`), se puede inyectar manualmente un usuario con UID 0 (root) usando `openssl passwd -1` para generar el hash. Es una técnica clásica y confiable cuando `sudo` o SUID no están disponibles.
+- **Detección de rootkits por `nlink`:** Un directorio con `nlink=3` pero 0 subdirectorios visibles (`ls`) indica que hay un subdirectorio oculto. Los rootkits de kernel suelen hookar `getdents64` para filtrar nombres, pero olvidan hookar la syscall antigua `getdents` (número 78 en x86_64). Usar `ctypes` para invocar directamente `syscall(78, ...)` permite listar entradas que `ls` no muestra.
+- **Módulos de kernel (.ko) y systemd:** Los rootkits persistentes se cargan vía `insmod` en servicios `systemd` (`ExecStart=/sbin/insmod /ruta/al/modulo.ko`). Revisar `/etc/systemd/system/` con `grep -riE 'insmod|modprobe|\.ko'` es un paso obligatorio en la búsqueda de rootkits.
+
+## 🎯 Attack Path
+
+<div class="attack-path-graph">
+  <div class="ap-node">
+    <div class="ap-icon">1</div>
+    <div class="ap-label">
+      <span class="technique">HTTP/2<br>Smuggling</span>
+      <span class="target">H2.CL → /admin</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">2</div>
+    <div class="ap-label">
+      <span class="technique">Creds Leak</span>
+      <span class="target">peeker</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">3</div>
+    <div class="ap-label">
+      <span class="technique">SSH Access</span>
+      <span class="target">peeker@amaze</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">4</div>
+    <div class="ap-label">
+      <span class="technique">SSH Tunnel<br>→ ttyd</span>
+      <span class="target">www-data</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node">
+    <div class="ap-icon">5</div>
+    <div class="ap-label">
+      <span class="technique">/etc/passwd<br>Injection</span>
+      <span class="target">UID 0 (root)</span>
+    </div>
+  </div>
+  <div class="ap-arrow">→</div>
+  <div class="ap-node ap-root">
+    <div class="ap-icon">👑</div>
+    <div class="ap-label">
+      <span class="technique">Rootkit<br>Caraxes</span>
+      <span class="target">getdents bypass</span>
+    </div>
+  </div>
+</div>
